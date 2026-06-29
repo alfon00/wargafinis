@@ -6,6 +6,7 @@ use App\Enums\ReportStatus;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Support\Facades\Storage;
 
 class CitizenReport extends Model
 {
@@ -69,6 +70,45 @@ class CitizenReport extends Model
     public function categoryLabel(): string
     {
         return config('kelurahan.laporan_kategori.'.$this->category, $this->category);
+    }
+
+    public function incidentTypeLabel(): ?string
+    {
+        if (! $this->incident_type) {
+            return null;
+        }
+
+        return config('kelurahan.pengaduan_jenis.'.$this->incident_type, $this->incident_type);
+    }
+
+    public function hasPhoto(): bool
+    {
+        return filled($this->photo_path)
+            && Storage::disk('public')->exists($this->photo_path);
+    }
+
+    public function photoUrl(): ?string
+    {
+        if (! $this->hasPhoto()) {
+            return null;
+        }
+
+        return Storage::disk('public')->url($this->photo_path);
+    }
+
+    public function whatsAppUrl(): ?string
+    {
+        $digits = preg_replace('/\D/', '', (string) $this->phone);
+
+        if (strlen($digits) < 10) {
+            return null;
+        }
+
+        if (str_starts_with($digits, '0')) {
+            $digits = '62'.substr($digits, 1);
+        }
+
+        return 'https://wa.me/'.$digits;
     }
 
     /** @param  Builder<CitizenReport>  $query */

@@ -8,6 +8,7 @@ use App\Models\RtProfile;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
 class AdminKelurahanProfileTest extends TestCase
@@ -152,5 +153,51 @@ class AdminKelurahanProfileTest extends TestCase
                 'telepon' => '0812345678',
             ])
             ->assertSessionHasErrors('telepon');
+    }
+
+    public function test_profil_page_falls_back_when_lurah_photo_path_is_invalid_avatar(): void
+    {
+        $official = KelurahanOfficial::lurah();
+        $official->update([
+            'photo_path' => 'avatars/5.jpg',
+            'nama' => 'Gerson Rumbarar, S.E.',
+        ]);
+
+        $this->get(route('profile.index'))
+            ->assertOk()
+            ->assertSee('lw-photo-empty', false)
+            ->assertSee('G', false)
+            ->assertDontSee('/storage/avatars/5.jpg', false)
+            ->assertDontSee('images/kelurahan/lurah.svg', false);
+    }
+
+    public function test_profil_page_shows_uploaded_lurah_photo_from_kelurahan_folder(): void
+    {
+        Storage::fake('public');
+        Storage::disk('public')->put('kelurahan/lurah.jpg', 'fake-jpeg-content');
+
+        $official = KelurahanOfficial::lurah();
+        $official->update(['photo_path' => 'kelurahan/lurah.jpg']);
+
+        $photoUrl = Storage::disk('public')->url('kelurahan/lurah.jpg');
+
+        $this->get(route('profile.index'))
+            ->assertOk()
+            ->assertSee($photoUrl, false);
+    }
+
+    public function test_profil_page_uses_placeholder_when_no_lurah_upload(): void
+    {
+        $official = KelurahanOfficial::lurah();
+        $official->update([
+            'photo_path' => null,
+            'nama' => 'Gerson Rumbarar, S.E.',
+        ]);
+
+        $this->get(route('profile.index'))
+            ->assertOk()
+            ->assertSee('lw-photo-empty', false)
+            ->assertSee('G', false)
+            ->assertDontSee('images/kelurahan/lurah.svg', false);
     }
 }

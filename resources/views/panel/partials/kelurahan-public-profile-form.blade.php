@@ -1,8 +1,7 @@
 {{-- Expects $lurahOfficial (KelurahanOfficial) --}}
 @php
     $lurahDefaults = config('kelurahan.lurah', []);
-    $lurahPhotoPreview = $lurahOfficial->photoUrl()
-        ?? (filled($lurahDefaults['photo'] ?? null) ? asset($lurahDefaults['photo']) : null);
+    $lurahPhotoPreview = $lurahOfficial->photoUrl();
     $lurahName = $lurahOfficial->nama ?: ($lurahDefaults['nama'] ?? 'Lurah');
 @endphp
 

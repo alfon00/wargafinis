@@ -88,7 +88,7 @@
         @if(($activities ?? collect())->isEmpty())
             <x-panel.empty-state
                 title="Belum ada aktivitas terbaru"
-                description="Permohonan, verifikasi pendataan, dan laporan warga akan tampil di sini."
+                description="Permohonan, verifikasi pendataan, dan pengaduan warga akan tampil di sini."
                 :action-url="route('rt.applications.index')"
                 action-label="Buka permohonan"
             />

@@ -5,34 +5,19 @@
 @section('content')
 <div class="lw-rt-page">
 @include('rt.partials.page-head', [
+    'eyebrow' => $report->rtProfile?->displayName(),
     'title' => $report->report_number,
-    'lead' => $report->categoryLabel().' · Status: '.$report->status->label(),
+    'lead' => $report->categoryLabel().' · Dikirim '.$report->created_at->timezone('Asia/Jayapura')->translatedFormat('d M Y H:i').' WIT',
+    'actions' => '<span class="lw-badge '.$report->status->badgeClass().'">'.$report->status->label().'</span>',
 ])
 
-<p class="lw-mb-4">
-    <a href="{{ route('rt.reports.index') }}" class="lw-panel-page-back">← Daftar laporan</a>
+<p class="lw-mb-0">
+    <a href="{{ route('rt.reports.index') }}" class="lw-panel-page-back">← Daftar pengaduan</a>
 </p>
 
-<div class="lw-panel-grid-2">
+<div class="lw-rt-report-show">
     <article class="lw-panel-card lw-panel-card--full">
-        <section class="lw-panel-section">
-            <h2 class="lw-panel-card-title">Data pelapor</h2>
-            <dl class="lw-panel-dl">
-                <div class="lw-panel-dl-row"><dt>Nama</dt><dd>{{ $report->reporter_name }}</dd></div>
-                <div class="lw-panel-dl-row"><dt>HP/WA</dt><dd>{{ $report->phone }}</dd></div>
-                <div class="lw-panel-dl-row"><dt>NIK</dt><dd>{{ $report->nik ?: '—' }}</dd></div>
-                <div class="lw-panel-dl-row"><dt>Email</dt><dd>{{ $report->email ?: '—' }}</dd></div>
-                <div class="lw-panel-dl-row"><dt>RT</dt><dd>{{ $report->rtProfile?->displayName() }}</dd></div>
-                @if($report->application_number)
-                <div class="lw-panel-dl-row"><dt>No. permohonan</dt><dd>{{ $report->application_number }}</dd></div>
-                @endif
-            </dl>
-        </section>
-        <section class="lw-panel-section">
-            <h2 class="lw-panel-section-title">{{ $report->subject }}</h2>
-            <p class="lw-panel-card-note lw-pre-wrap-block">{{ $report->message }}</p>
-        </section>
-        <p class="lw-panel-card-note">Dikirim {{ $report->created_at->format('d/m/Y H:i') }} WIT</p>
+        @include('rt.reports.partials.report-detail', ['report' => $report])
 
         @include('rt.partials.whatsapp-notification-logs', [
             'logs' => $notificationLogs,
@@ -40,15 +25,19 @@
         ])
     </article>
 
-    <div class="lw-panel-stack">
+    <aside class="lw-panel-stack lw-rt-report-show__aside">
         <x-rt.sidebar-action-card
             title="Tindak lanjut"
             tag="form"
             method="POST"
             action="{{ route('rt.reports.status', $report) }}">
             @csrf
+            <p class="lw-rt-report-followup-status lw-mb-3">
+                <span class="lw-rt-application-detail__meta-label">Status saat ini</span>
+                <span class="lw-badge {{ $report->status->badgeClass() }}">{{ $report->status->label() }}</span>
+            </p>
             <div class="lw-panel-field">
-                <label for="status">Status</label>
+                <label for="status">Perbarui status <span class="lw-form-label-required">*</span></label>
                 <select id="status" name="status" required>
                     <option value="ditindak" @selected(old('status', $report->status->value) === 'ditindak')>Sedang ditindak</option>
                     <option value="selesai" @selected(old('status', $report->status->value) === 'selesai')>Selesai</option>
@@ -60,7 +49,7 @@
                     placeholder="Catatan untuk arsip pengurus RT.">{{ old('response_note', $report->response_note) }}</textarea>
             </div>
             @if($report->handler)
-                <p class="lw-panel-card-note">Terakhir ditangani {{ $report->handled_at?->format('d/m/Y H:i') }} oleh {{ $report->handler->name }}.</p>
+                <p class="lw-panel-card-note">Terakhir ditangani {{ $report->handled_at?->timezone('Asia/Jayapura')->translatedFormat('d M Y H:i') }} WIT oleh {{ $report->handler->name }}.</p>
             @endif
             <button type="submit" class="lw-panel-btn lw-panel-btn--block">Simpan status</button>
         </x-rt.sidebar-action-card>
@@ -71,7 +60,7 @@
             'description' => 'Menghapus laporan kontak/pengaduan beserta lampiran foto dari arsip RT.',
             'confirm' => 'Hapus laporan '.$report->report_number.'? Tindakan ini tidak dapat dibatalkan.',
         ])
-    </div>
+    </aside>
 </div>
 </div>
 @endsection

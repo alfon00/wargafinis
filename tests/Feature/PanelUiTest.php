@@ -95,9 +95,15 @@ class PanelUiTest extends TestCase
         $this->actingAs($staff)
             ->get(route('rt.reports.index'))
             ->assertOk()
-            ->assertSee('Laporan warga')
+            ->assertSee('Pengaduan')
             ->assertSee('lw-rt-page', false)
             ->assertSee('lw-panel-table--rt-list', false);
+
+        $this->actingAs($staff)
+            ->get(route('rt.kegiatan.index'))
+            ->assertOk()
+            ->assertSee('Kegiatan & Pengumuman', false)
+            ->assertSee('lw-rt-page', false);
 
         $this->actingAs($staff)
             ->get(route('rt.pengumuman.index'))
@@ -154,7 +160,7 @@ class PanelUiTest extends TestCase
             ->get(route('admin.dashboard'))
             ->assertOk()
             ->assertSee('Dashboard operasional')
-            ->assertSee('Laporan warga terbaru')
+            ->assertSee('Pengaduan terbaru')
             ->assertSee('lw-kel-page', false);
 
         $this->actingAs($kelurahan)

@@ -323,7 +323,7 @@ class RtDashboardAnalyticsTest extends TestCase
 
         $response->assertOk()
             ->assertSee('Monografi kependudukan')
-            ->assertSee('Rekap seluruh RT — monitoring admin.')
+            ->assertSee('Rekap per RT · usia, pendidikan, dan pekerjaan', false)
             ->assertSee('<th scope="row" class="lw-rt-monograph-col-rt">Total</th>', false)
             ->assertSee('aria-label="Jiwa RT 08">2<', false)
             ->assertSee('aria-label="Total jiwa">2<', false);

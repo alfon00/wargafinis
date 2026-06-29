@@ -380,12 +380,15 @@ class RtResidentDataIndexTest extends TestCase
                 ->filter(fn ($item) => $item->residents->isNotEmpty())
                 ->values(),
             'filter' => 'semua',
+            'filterLabel' => 'Semua status',
             'kategori' => 'semua',
             'kategoriLabel' => 'Semua',
             'search' => '',
             'totalHouseholds' => 1,
             'totalResidents' => 2,
             'generatedAt' => now('Asia/Jayapura'),
+            'issuedBy' => 'rt',
+            'kelurahanName' => config('kelurahan.nama'),
         ])->render();
 
         $this->assertStringContainsString('Keluarga 1', $html);

@@ -47,12 +47,10 @@ class KelurahanOfficial extends Model
         $official = static::lurah();
         $defaults = config('kelurahan.lurah', []);
 
-        $photo = $official->hasUploadedPhoto() ? $official->photoUrl() : null;
-
         return [
             'jabatan' => $official->jabatan ?: ($defaults['jabatan'] ?? null),
             'nama' => $official->nama ?: ($defaults['nama'] ?? null),
-            'photo' => $photo,
+            'photo' => $official->photoUrl(),
             'telepon' => $official->telepon ?: ($defaults['telepon'] ?? null),
             'whatsapp' => $official->whatsapp ?: ($defaults['whatsapp'] ?? null),
             'email' => $official->email ?: ($defaults['email'] ?? null),
@@ -73,6 +71,10 @@ class KelurahanOfficial extends Model
             return true;
         }
 
+        if (! str_starts_with($this->photo_path, 'kelurahan/')) {
+            return false;
+        }
+
         return Storage::disk('public')->exists($this->photo_path);
     }
 
@@ -87,6 +89,20 @@ class KelurahanOfficial extends Model
         }
 
         return Storage::disk('public')->url($this->photo_path);
+    }
+
+    public function publicPhotoUrl(): ?string
+    {
+        if ($this->hasUploadedPhoto()) {
+            return $this->photoUrl();
+        }
+
+        $fallback = config('kelurahan.lurah.photo');
+        if (filled($fallback)) {
+            return static::resolvePublicPhotoUrl($fallback);
+        }
+
+        return null;
     }
 
     public static function resolvePublicPhotoUrl(string $path): ?string

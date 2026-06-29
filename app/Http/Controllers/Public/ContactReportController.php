@@ -47,13 +47,13 @@ class ContactReportController extends Controller
             'phone' => PhoneNormalizer::validationRules(true),
             'nik' => ['nullable', 'string', 'size:16', 'regex:/^\d{16}$/'],
             'email' => ['nullable', 'email', 'max:120'],
+            'incident_location' => ['required', 'string', 'max:200'],
             'message' => ['required', 'string', 'max:2000'],
             'declaration' => ['accepted'],
         ];
 
         if ($isEnvironment) {
             $rules['incident_type'] = ['required', 'string', Rule::in(array_keys(config('kelurahan.pengaduan_jenis', [])))];
-            $rules['incident_location'] = ['required', 'string', 'max:200'];
             $rules['photo'] = ['nullable', 'image', 'mimes:jpeg,jpg,png,webp', 'max:5120'];
         }
 
@@ -78,7 +78,7 @@ class ContactReportController extends Controller
             'subject' => $subject,
             'message' => $validated['message'],
             'incident_type' => $isEnvironment ? ($validated['incident_type'] ?? null) : null,
-            'incident_location' => $isEnvironment ? ($validated['incident_location'] ?? null) : null,
+            'incident_location' => $validated['incident_location'],
             'photo_path' => $isEnvironment && $request->hasFile('photo')
                 ? $request->file('photo')->store('pengaduan-photos', 'public')
                 : null,

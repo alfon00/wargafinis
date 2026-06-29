@@ -21,6 +21,9 @@
     $genderUnknown = (int) ($gender['unknown'] ?? 0);
     $maleCount = (int) ($gender['L'] ?? 0);
     $femaleCount = (int) ($gender['P'] ?? 0);
+    $classifiedCount = (int) ($population['classified'] ?? 0);
+    $unclassifiedCount = (int) ($population['unclassified'] ?? 0);
+    $educationTotal = array_sum(array_map(fn (string $bucket) => (int) ($education[$bucket] ?? 0), $eduBuckets));
 @endphp
 
 <section class="lw-rt-analytics" aria-label="Ringkasan analitik kependudukan RT">
@@ -34,21 +37,27 @@
                 </div>
             @else
                 <div class="lw-rt-analytics-chart">
-                    <div
-                        class="lw-rt-analytics-pie lw-rt-analytics-pie--population"
-                        role="img"
-                        aria-label="Penduduk terklasifikasi {{ number_format($classifiedPercent, 1, ',', '.') }} persen dari {{ $total }} jiwa"
-                        style="--pie-classified-end: {{ $classifiedPercent }};"
-                    ></div>
-                    <p class="lw-rt-analytics-summary">{{ number_format($total, 0, ',', '.') }} jiwa · {{ number_format($households, 0, ',', '.') }} KK</p>
+                    <div class="lw-rt-analytics-pie-wrap">
+                        <div
+                            class="lw-rt-analytics-pie lw-rt-analytics-pie--population"
+                            role="img"
+                            aria-label="Penduduk terklasifikasi {{ number_format($classifiedPercent, 1, ',', '.') }} persen dari {{ $total }} jiwa"
+                            style="--pie-classified-end: {{ $classifiedPercent }};"
+                        ></div>
+                        <span class="lw-rt-analytics-pie-center" aria-hidden="true">
+                            <strong>{{ number_format($total, 0, ',', '.') }}</strong>
+                            <small>jiwa</small>
+                        </span>
+                    </div>
+                    <p class="lw-rt-analytics-summary">{{ number_format($households, 0, ',', '.') }} KK · terklasifikasi {{ number_format($classifiedCount, 0, ',', '.') }} · belum lengkap {{ number_format($unclassifiedCount, 0, ',', '.') }}</p>
                     <ul class="lw-rt-analytics-legend">
                         <li class="lw-rt-analytics-legend-item">
                             <span class="lw-rt-analytics-swatch lw-rt-analytics-swatch--green" aria-hidden="true"></span>
-                            <span>Terklasifikasi ({{ number_format($population['classified'] ?? 0, 0, ',', '.') }})</span>
+                            <span>Terklasifikasi ({{ number_format($classifiedCount, 0, ',', '.') }})</span>
                         </li>
                         <li class="lw-rt-analytics-legend-item">
                             <span class="lw-rt-analytics-swatch lw-rt-analytics-swatch--gray" aria-hidden="true"></span>
-                            <span>Belum lengkap ({{ number_format($population['unclassified'] ?? 0, 0, ',', '.') }})</span>
+                            <span>Belum lengkap ({{ number_format($unclassifiedCount, 0, ',', '.') }})</span>
                         </li>
                     </ul>
                 </div>
@@ -87,15 +96,17 @@
                         @foreach($eduBuckets as $bucket)
                             @php $count = (int) ($education[$bucket] ?? 0); @endphp
                             <div class="lw-rt-analytics-bar-col">
+                                <span class="lw-rt-analytics-bar-value{{ $count === 0 ? ' lw-rt-analytics-bar-value--zero' : '' }}">{{ number_format($count, 0, ',', '.') }}</span>
                                 <div
-                                    class="lw-rt-analytics-bar"
-                                    style="height: {{ max(8, round($count / $eduScaleMax * 100)) }}%;"
+                                    class="lw-rt-analytics-bar{{ $count === 0 ? ' lw-rt-analytics-bar--zero' : '' }}"
+                                    style="height: {{ $count > 0 ? max(8, round($count / $eduScaleMax * 100)) : 8 }}%;"
                                     aria-label="{{ $bucket }}: {{ $count }} jiwa"
                                 ></div>
                                 <span class="lw-rt-analytics-bar-label">{{ $bucket }}</span>
                             </div>
                         @endforeach
                     </div>
+                    <p class="lw-rt-analytics-summary">Total terdata: {{ number_format($educationTotal, 0, ',', '.') }} jiwa · dari {{ number_format($total, 0, ',', '.') }} warga aktif</p>
                 </div>
             @endif
         </article>

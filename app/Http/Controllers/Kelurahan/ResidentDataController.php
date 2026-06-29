@@ -6,7 +6,9 @@ use App\Http\Controllers\Controller;
 use App\Models\Resident;
 use App\Models\RtProfile;
 use App\Services\ResidentDataIndexService;
+use App\Services\ResidentDataReportService;
 use App\Services\ResidentFaceReferenceService;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
@@ -14,6 +16,7 @@ class ResidentDataController extends Controller
 {
     public function __construct(
         private readonly ResidentDataIndexService $residentDataIndex,
+        private readonly ResidentDataReportService $reportService,
         private readonly ResidentFaceReferenceService $faceReferences,
     ) {}
 
@@ -43,6 +46,28 @@ class ResidentDataController extends Controller
             'stats' => $this->residentDataIndex->stats($selectedRt),
             'focusHouseholdId' => $request->query('household'),
         ]);
+    }
+
+    public function report(Request $request): RedirectResponse|\Symfony\Component\HttpFoundation\Response
+    {
+        if (! $request->filled('rt_profile_id')) {
+            return redirect()
+                ->route('kelurahan.population.index', $request->except('rt_profile_id'))
+                ->with('error', 'Pilih RT terlebih dahulu untuk mengunduh laporan data warga.');
+        }
+
+        $rtProfiles = RtProfile::forPublicSelect()->get();
+        $rt = $rtProfiles->firstWhere('id', (int) $request->input('rt_profile_id'));
+
+        if (! $rt) {
+            abort(404);
+        }
+
+        $filter = $request->query('filter', 'aktif');
+        $kategori = $this->residentDataIndex->normalizeKategori($request->query('kategori', 'semua'));
+        $search = trim((string) $request->query('q', ''));
+
+        return $this->reportService->downloadPdf($rt, $filter, $kategori, $search, issuedBy: 'kelurahan');
     }
 
     public function show(Request $request, Resident $resident): View

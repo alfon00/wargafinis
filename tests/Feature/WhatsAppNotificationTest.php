@@ -304,6 +304,7 @@ class WhatsAppNotificationTest extends TestCase
             'category' => 'umum',
             'reporter_name' => 'Pelapor WA',
             'phone' => '081234567812',
+            'incident_location' => 'RT 008 Inauga',
             'message' => 'Mohon info jam layanan RT.',
             'declaration' => '1',
         ])->assertRedirect(route('contact.success'));

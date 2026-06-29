@@ -78,8 +78,8 @@ class DashboardController extends Controller
             ->get(['id', 'report_number', 'subject', 'created_at']);
         foreach ($newReports as $report) {
             $priorities->push([
-                'label' => 'Laporan '.$report->report_number.' baru diterima',
-                'meta' => 'Topik: '.($report->subject ?: 'Laporan warga'),
+                'label' => 'Pengaduan '.$report->report_number.' baru diterima',
+                'meta' => 'Topik: '.($report->subject ?: 'Pengaduan warga'),
                 'url' => route('rt.reports.show', $report),
                 'tone' => 'info',
             ]);
@@ -104,8 +104,8 @@ class DashboardController extends Controller
         }
         foreach ($newReports as $report) {
             $activities->push([
-                'type' => 'laporan',
-                'title' => 'Laporan '.$report->report_number,
+                'type' => 'pengaduan',
+                'title' => 'Pengaduan '.$report->report_number,
                 'timestamp' => $report->created_at,
                 'url' => route('rt.reports.show', $report),
             ]);

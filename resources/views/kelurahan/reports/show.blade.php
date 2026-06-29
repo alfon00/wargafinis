@@ -10,7 +10,7 @@
 ])
 
 <p class="lw-mb-4 lw-kel-no-print">
-    <a href="{{ route('kelurahan.reports.index') }}" class="lw-panel-link">← Daftar laporan</a>
+    <a href="{{ route('kelurahan.reports.index') }}" class="lw-panel-link">← Daftar pengaduan</a>
 </p>
 
 <div class="lw-panel-grid-2">
@@ -28,6 +28,12 @@
                 <dt>Subjek</dt>
                 <dd class="font-medium">{{ $report->subject }}</dd>
             </div>
+            @if($report->incident_location)
+            <div class="lw-panel-dl-row">
+                <dt>Lokasi</dt>
+                <dd>{{ $report->incident_location }}</dd>
+            </div>
+            @endif
             <div class="lw-panel-dl-row">
                 <dt>Pesan</dt>
                 <dd class="whitespace-pre-wrap">{{ $report->message }}</dd>

@@ -21,17 +21,13 @@
     <article class="lw-profile-kelurahan-card" aria-labelledby="lurah-profile-name">
         <div class="lw-profile-kelurahan-card__body">
             <div class="lw-profile-kelurahan-card__photo">
-                @if($photoUrl)
-                    <img src="{{ $photoUrl }}"
-                        alt="Foto {{ $lurahName }}"
-                        class="lw-profile-kelurahan-card__img"
-                        width="128"
-                        height="128"
-                        loading="lazy"
-                        decoding="async">
-                @else
-                    <x-photo-empty :name="$lurahName" size="fill" class="lw-profile-kelurahan-card__photo-empty" />
-                @endif
+                @include('public.partials.profile-photo-slot', [
+                    'photoUrl' => $photoUrl,
+                    'name' => $lurahName,
+                    'variant' => 'lurah',
+                    'compact' => true,
+                    'fill' => true,
+                ])
             </div>
 
             <div class="lw-profile-kelurahan-card__content">

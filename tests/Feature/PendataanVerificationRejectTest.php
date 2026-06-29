@@ -160,7 +160,7 @@ class PendataanVerificationRejectTest extends TestCase
         $this->actingAs($staff)
             ->get(route('rt.pendataan.show', $head))
             ->assertOk()
-            ->assertSee('Detail berkas', false)
+            ->assertSee('Lihat berkas', false)
             ->assertSee('Perbarui data KK', false)
             ->assertSee('Perbarui data', false)
             ->assertSee('Status perkawinan', false)

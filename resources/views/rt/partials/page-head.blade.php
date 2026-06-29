@@ -1,4 +1,8 @@
-<x-panel.page-head :title="$title">
+<x-panel.page-head
+    :title="$title"
+    :eyebrow="$eyebrow ?? null"
+    :lead="$lead ?? null"
+>
     @isset($actions)
         <x-slot:actions>{!! $actions !!}</x-slot:actions>
     @endisset

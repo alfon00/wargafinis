@@ -251,4 +251,63 @@ class KelurahanPopulationTest extends TestCase
             ->assertOk()
             ->assertSee('KK Cari NIK');
     }
+
+    public function test_population_report_requires_rt_selection(): void
+    {
+        $profile = $this->createRtProfile('008');
+        [$kelurahan] = $this->seedHouseholdWithResidents($profile, [
+            [
+                'nik' => '3201010101010088',
+                'name' => 'Warga Report',
+                'birth_date' => '1990-01-01',
+                'gender' => 'Laki-laki',
+            ],
+        ]);
+
+        $this->actingAs($kelurahan)
+            ->get(route('kelurahan.population.report', ['filter' => 'semua']))
+            ->assertRedirect(route('kelurahan.population.index', ['filter' => 'semua']))
+            ->assertSessionHas('error');
+    }
+
+    public function test_population_report_downloads_pdf_for_selected_rt(): void
+    {
+        $profile = $this->createRtProfile('008');
+        [$kelurahan] = $this->seedHouseholdWithResidents($profile, [
+            [
+                'nik' => '3201010101010088',
+                'name' => 'Warga Report PDF',
+                'birth_date' => '1990-01-01',
+                'gender' => 'Laki-laki',
+            ],
+        ]);
+
+        $this->actingAs($kelurahan)
+            ->get(route('kelurahan.population.report', [
+                'rt_profile_id' => $profile->id,
+                'filter' => 'semua',
+            ]))
+            ->assertOk()
+            ->assertHeader('content-type', 'application/pdf');
+    }
+
+    public function test_population_index_shows_download_button_when_rt_selected(): void
+    {
+        $profile = $this->createRtProfile('008');
+        [$kelurahan] = $this->seedHouseholdWithResidents($profile, [
+            [
+                'nik' => '3201010101010088',
+                'name' => 'Warga Unduh',
+                'birth_date' => '1990-01-01',
+                'gender' => 'Laki-laki',
+            ],
+        ]);
+
+        $this->actingAs($kelurahan)
+            ->get(route('kelurahan.population.index', ['rt_profile_id' => $profile->id]))
+            ->assertOk()
+            ->assertSee('Unduh laporan RT (PDF)', false)
+            ->assertSee('data-penduduk/report', false)
+            ->assertSee('rt_profile_id='.$profile->id, false);
+    }
 }

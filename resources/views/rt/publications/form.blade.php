@@ -22,7 +22,7 @@
 @include('rt.partials.page-head', [
     'eyebrow' => 'Panel RT · '.$rt->displayName(),
     'title' => ($publication->exists ? 'Edit' : 'Tambah').' '.$type->label(),
-    'lead' => 'Publikasikan ke halaman Kegiatan portal warga.',
+    'lead' => 'Publikasikan ke halaman Kegiatan & Pengumuman portal warga.',
 ])
 
 <form method="POST" action="{{ $storeRoute }}" enctype="multipart/form-data" class="lw-panel-form lw-panel-form--wide lw-panel-form--labeled">

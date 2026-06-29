@@ -1,6 +1,6 @@
 @extends('layouts.panel')
 
-@section('title', $type->label())
+@section('title', 'Kegiatan & Pengumuman')
 
 @section('content')
 <div class="lw-rt-page">
@@ -11,9 +11,9 @@
 @endphp
 
 @include('rt.partials.page-head', [
-    'eyebrow' => 'Panel RT · '.$rt->displayName(),
-    'title' => $type->label(),
-    'lead' => 'Kelola '.strtolower($type->label()).' yang tampil di halaman Kegiatan publik.',
+    'eyebrow' => $rt->displayName(),
+    'title' => 'Kegiatan & Pengumuman',
+    'lead' => 'Kelola kegiatan dan pengumuman yang tampil di halaman publik portal warga.',
     'actions' => '<a href="'.$createRoute.'" class="lw-panel-btn lw-panel-btn--sm">+ Tambah '.strtolower($type->label()).'</a>',
 ])
 

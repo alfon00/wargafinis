@@ -208,6 +208,7 @@ Route::middleware(['auth', 'role.kelurahan'])->prefix('kelurahan')->group(functi
         Route::get('kegiatan', [\App\Http\Controllers\Kelurahan\PublicationController::class, 'indexKegiatan'])->name('kegiatan.index');
         Route::get('pengumuman', [\App\Http\Controllers\Kelurahan\PublicationController::class, 'indexPengumuman'])->name('pengumuman.index');
         Route::get('data-penduduk', [\App\Http\Controllers\Kelurahan\ResidentDataController::class, 'index'])->name('population.index');
+        Route::get('data-penduduk/report', [\App\Http\Controllers\Kelurahan\ResidentDataController::class, 'report'])->name('population.report');
         Route::get('data-penduduk/{resident}', [\App\Http\Controllers\Kelurahan\ResidentDataController::class, 'show'])->name('data-warga.show');
         Route::get('laporan', [KelurahanContactReportController::class, 'index'])->name('reports.index');
         Route::get('laporan/{report:report_number}', [KelurahanContactReportController::class, 'show'])->name('reports.show');

@@ -4,10 +4,16 @@
 
 @section('content')
 <div class="lw-rt-page lw-rt-data-page">
+@php
+    $reportAction = $selectedRt
+        ? '<a href="'.route('kelurahan.population.report', request()->query()).'" class="lw-panel-btn lw-panel-btn--secondary lw-panel-btn--sm">Unduh laporan RT (PDF)</a>'
+        : '<span class="lw-panel-btn lw-panel-btn--secondary lw-panel-btn--sm is-disabled" title="Pilih RT pada filter terlebih dahulu">Unduh laporan RT (PDF)</span>';
+@endphp
 @include('kelurahan.partials.page-head', [
-    'eyebrow' => 'Panel Kelurahan · Data warga',
+    'eyebrow' => $selectedRt?->displayName() ?? 'Panel Kelurahan · Data warga',
     'title' => 'Data warga lengkap',
     'lead' => 'Daftar warga seluruh RT — mode baca saja. Filter per RT atau status domisili.',
+    'actions' => $reportAction,
 ])
 
 <div class="lw-panel-stats">

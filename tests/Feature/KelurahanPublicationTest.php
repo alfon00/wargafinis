@@ -135,7 +135,7 @@ class KelurahanPublicationTest extends TestCase
         $this->actingAs($admin)
             ->get(route('admin.dashboard'))
             ->assertOk()
-            ->assertSee('Kegiatan &amp; pengumuman', false)
+            ->assertSee('Kegiatan & Pengumuman', false)
             ->assertSee(route('kelurahan.kegiatan.index'), false);
     }
 
@@ -146,7 +146,7 @@ class KelurahanPublicationTest extends TestCase
         $this->actingAs($kelurahan)
             ->get(route('admin.dashboard'))
             ->assertOk()
-            ->assertSee('Kegiatan &amp; pengumuman', false)
+            ->assertSee('Kegiatan & Pengumuman', false)
             ->assertSee(route('kelurahan.kegiatan.index'), false);
     }
 }

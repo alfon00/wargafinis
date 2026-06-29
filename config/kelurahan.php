@@ -59,9 +59,9 @@ return [
             'Bukan layanan penerbitan KK/KTP resmi — hanya pencatatan data warga di RT.',
         ],
         'kontak_pengaduan' => [
-            'Pilih RT wilayah kejadian dan jenis masalah lingkungan.',
-            'Isi nama pelapor, nomor HP, lokasi kejadian, dan uraian pengaduan.',
-            'NIK (16 digit) dan foto bukti bersifat opsional.',
+            'Pilih RT wilayah terkait dan jenis pesan yang sesuai.',
+            'Isi nama pelapor, nomor HP, lokasi, dan uraian pengaduan.',
+            'Untuk pengaduan lingkungan: pilih jenis masalah; NIK dan foto bukti opsional.',
             'Centang pernyataan kebenaran laporan sebelum mengirim.',
         ],
         'surat' => [

@@ -1,13 +1,13 @@
 @extends('layouts.panel')
 
-@section('title', 'Laporan Warga')
+@section('title', 'Pengaduan')
 
 @section('content')
 <div class="lw-rt-page">
 @include('rt.partials.page-head', [
     'eyebrow' => $rt->displayName(),
-    'title' => 'Laporan warga',
-    'lead' => 'Kendala dan laporan dari formulir kontak portal.',
+    'title' => 'Pengaduan',
+    'lead' => 'Kendala dan pengaduan warga dari formulir portal.',
 ])
 
 <x-rt.list-toolbar :form-action="route('rt.reports.index')">
@@ -32,8 +32,8 @@
 
 @if($reports->isEmpty())
     <x-panel.empty-state
-        title="Belum ada laporan masuk"
-        :description="request()->hasAny(['q', 'status']) ? 'Coba ubah filter pencarian.' : 'Kontak dan pengaduan dari warga akan tampil di sini.'"
+        title="Belum ada pengaduan masuk"
+        :description="request()->hasAny(['q', 'status']) ? 'Coba ubah filter pencarian.' : 'Pengaduan dari warga akan tampil di sini.'"
     />
 @else
     <div class="lw-panel-table-wrap">

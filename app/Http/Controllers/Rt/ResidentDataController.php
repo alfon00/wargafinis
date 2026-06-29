@@ -5,8 +5,8 @@ namespace App\Http\Controllers\Rt;
 use App\Http\Controllers\Controller;
 use App\Http\Controllers\Rt\Concerns\ResolvesRtProfile;
 use App\Models\RtProfile;
-use Barryvdh\DomPDF\Facade\Pdf;
 use App\Services\ResidentDataIndexService;
+use App\Services\ResidentDataReportService;
 use App\Services\RtHouseholdRegistrationService;
 use App\Services\RtPendataanRegistrationNotifier;
 use Illuminate\Http\RedirectResponse;
@@ -20,6 +20,7 @@ class ResidentDataController extends Controller
     public function __construct(
         private readonly RtHouseholdRegistrationService $registrationService,
         private readonly ResidentDataIndexService $residentDataIndex,
+        private readonly ResidentDataReportService $reportService,
         private readonly RtPendataanRegistrationNotifier $pendataanNotifier,
     ) {}
 
@@ -105,27 +106,6 @@ class ResidentDataController extends Controller
         $kategori = $this->residentDataIndex->normalizeKategori($request->query('kategori', 'semua'));
         $search = trim((string) $request->query('q', ''));
 
-        $households = $this->residentDataIndex
-            ->buildHouseholdQuery($rt, $filter, $kategori, $search)
-            ->get()
-            ->filter(fn ($household) => $household->residents->isNotEmpty())
-            ->values();
-
-        $kategoriLabel = collect(ResidentDataIndexService::KATEGORI_OPTIONS)
-            ->firstWhere('value', $kategori)['label'] ?? ucfirst($kategori);
-
-        $pdf = Pdf::loadView('rt.resident-data.report-pdf', [
-            'rt' => $rt,
-            'households' => $households,
-            'filter' => $filter,
-            'kategori' => $kategori,
-            'kategoriLabel' => $kategoriLabel,
-            'search' => $search,
-            'totalHouseholds' => $households->count(),
-            'totalResidents' => $households->sum(fn ($household) => $household->residents->count()),
-            'generatedAt' => now('Asia/Jayapura'),
-        ])->setPaper('a4', 'landscape');
-
-        return $pdf->download('laporan-rt-data-warga-'.now('Asia/Jayapura')->format('Ymd-His').'.pdf');
+        return $this->reportService->downloadPdf($rt, $filter, $kategori, $search);
     }
 }

@@ -1,12 +1,12 @@
 @extends('layouts.panel')
 
-@section('title', 'Laporan Warga')
+@section('title', 'Pengaduan')
 
 @section('content')
 <div class="lw-kel-page">
 @include('kelurahan.partials.page-head', [
-    'title' => 'Laporan warga',
-    'lead' => 'Semua laporan dari portal publik — kelurahan dapat menindaklanjuti status.',
+    'title' => 'Pengaduan',
+    'lead' => 'Kendala dan pengaduan warga dari formulir portal — seluruh RT.',
 ])
 
 <x-kelurahan.filter-bar :action="route('kelurahan.reports.index')" :reset-url="route('kelurahan.reports.index')">
@@ -47,8 +47,8 @@
 
 @if($reports->isEmpty())
     <x-panel.empty-state
-        title="Belum ada laporan"
-        :description="request()->hasAny(['q', 'status', 'category', 'rt_profile_id', 'date_from', 'date_to']) ? 'Coba ubah filter pencarian.' : 'Laporan dari portal publik akan tampil di sini.'"
+        title="Belum ada pengaduan"
+        :description="request()->hasAny(['q', 'status', 'category', 'rt_profile_id', 'date_from', 'date_to']) ? 'Coba ubah filter pencarian.' : 'Pengaduan dari portal publik akan tampil di sini.'"
     />
 @else
     <div class="lw-panel-table-wrap">

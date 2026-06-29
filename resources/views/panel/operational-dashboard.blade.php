@@ -21,8 +21,8 @@
         />
         <x-panel.quick-card
             :href="route('kelurahan.reports.index')"
-            title="Laporan warga"
-            description="Kontak & keluhan dari portal publik"
+            title="Pengaduan"
+            description="Kendala dan pengaduan warga dari portal publik"
             :badge="($stats['new_reports'] ?? 0) > 0 ? ($stats['new_reports'].' baru') : null"
         />
     </div>
@@ -84,17 +84,17 @@
 
 <section class="lw-panel-section lw-mt-6" aria-labelledby="reports-heading-operational">
     <div class="lw-panel-section-head">
-        <h2 id="reports-heading-operational" class="lw-panel-section-title lw-panel-section-title--flush">Laporan warga terbaru</h2>
+        <h2 id="reports-heading-operational" class="lw-panel-section-title lw-panel-section-title--flush">Pengaduan terbaru</h2>
         @if($recentReports->isNotEmpty())
             <a href="{{ route('kelurahan.reports.index') }}" class="lw-panel-link">Lihat semua →</a>
         @endif
     </div>
     @if($recentReports->isEmpty())
         <x-panel.empty-state
-            title="Belum ada laporan warga"
-            description="Kontak dan pengaduan dari portal publik akan tampil di sini."
+            title="Belum ada pengaduan"
+            description="Kendala dan pengaduan dari portal publik akan tampil di sini."
             :action-url="route('kelurahan.reports.index')"
-            action-label="Buka daftar laporan"
+            action-label="Buka daftar pengaduan"
         />
     @else
         <div class="lw-panel-table-wrap">

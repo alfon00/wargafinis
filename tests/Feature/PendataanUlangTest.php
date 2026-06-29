@@ -215,6 +215,8 @@ class PendataanUlangTest extends TestCase
         $this->get(route('contact.create', ['category' => 'pengaduan_lingkungan']))
             ->assertOk()
             ->assertSee('id="environment-fields"', false)
-            ->assertSee('incident_type', false);
+            ->assertSee('incident_type', false)
+            ->assertSee('id="incident_location"', false)
+            ->assertSee('Lokasi', false);
     }
 }

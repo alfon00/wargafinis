@@ -38,7 +38,7 @@
         <a href="{{ route('rt.reports.index') }}" class="{{ $linkClass(request()->routeIs('rt.reports.*')) }}">
             <span class="lw-panel-nav-link-inner">
                 <svg class="lw-panel-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-                Kontak
+                Pengaduan
             </span>
             @if($newReports > 0)
                 <span class="lw-panel-badge">{{ $newReports }}</span>
@@ -53,7 +53,7 @@
         <a href="{{ route('rt.kegiatan.index') }}" class="{{ $linkClass(request()->routeIs('rt.kegiatan.*') || request()->routeIs('rt.pengumuman.*')) }}">
             <span class="lw-panel-nav-link-inner">
                 <svg class="lw-panel-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-                Kegiatan
+                Kegiatan & Pengumuman
             </span>
         </a>
     @elseif(auth()->user()->isKelurahan())
@@ -81,7 +81,7 @@
         <a href="{{ route('kelurahan.reports.index') }}" class="{{ $linkClass(request()->routeIs('kelurahan.reports.*')) }}">
             <span class="lw-admin-nav-link-inner">
                 <svg class="lw-admin-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-                Laporan
+                Pengaduan
             </span>
             @if($newReports > 0)
                 <span class="lw-panel-badge">{{ $newReports }}</span>
@@ -120,7 +120,7 @@
         <a href="{{ route('kelurahan.kegiatan.index') }}" class="{{ $linkClass(request()->routeIs('kelurahan.kegiatan.*') || request()->routeIs('kelurahan.pengumuman.*')) }}">
             <span class="lw-admin-nav-link-inner">
                 <svg class="lw-admin-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-                Kegiatan
+                Kegiatan & Pengumuman
             </span>
         </a>
     @endif

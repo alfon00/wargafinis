@@ -1,6 +1,6 @@
 @extends('layouts.panel')
 
-@section('title', $type->label())
+@section('title', 'Kegiatan & Pengumuman')
 
 @section('content')
 <div class="lw-kel-page">
@@ -10,8 +10,8 @@
 @endphp
 
 @include('kelurahan.partials.page-head', [
-    'title' => $type->label(),
-    'lead' => 'Memantau '.strtolower($type->label()).' dari seluruh RT — hanya baca.',
+    'title' => 'Kegiatan & Pengumuman',
+    'lead' => 'Memantau kegiatan dan pengumuman dari seluruh RT — hanya baca.',
     'actions' => '<a href="'.route('activities.index').'" target="_blank" rel="noopener" class="lw-panel-btn lw-panel-btn--secondary lw-panel-btn--sm">Lihat di portal</a>',
 ])
 

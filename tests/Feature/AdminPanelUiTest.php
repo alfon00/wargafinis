@@ -47,7 +47,7 @@ class AdminPanelUiTest extends TestCase
             ->assertSee('Warga terdata')
             ->assertSee('Akses cepat')
             ->assertSee('Permohonan terbaru')
-            ->assertSee('Laporan warga terbaru')
+            ->assertSee('Pengaduan terbaru')
             ->assertSee('Monitoring kependudukan')
             ->assertSee('Penduduk')
             ->assertSee('Jenis kelamin')

@@ -96,6 +96,15 @@
                             </div>
                         </div>
 
+                        <div class="lw-form-field">
+                            <label for="incident_location" class="lw-form-label">Lokasi <span class="lw-form-label-required">*</span></label>
+                            <input id="incident_location" name="incident_location" type="text" maxlength="200" required
+                                value="{{ old('incident_location') }}" class="lw-form-input"
+                                placeholder="Contoh: Blok A No. 12, Jalan Merpati, atau area RT terkait">
+                            <p class="lw-form-hint lw-mb-0">Tuliskan alamat rumah, blok, atau lokasi kejadian agar pengurus RT dapat menindaklanjuti.</p>
+                            @error('incident_location')<p class="lw-form-error">{{ $message }}</p>@enderror
+                        </div>
+
                         <div id="environment-fields" class="lw-is-hidden">
                             <div class="lw-form-grid lw-form-grid--2">
                                 <div class="lw-form-field">
@@ -113,12 +122,6 @@
                                     <input id="nik" name="nik" type="text" maxlength="16" inputmode="numeric" pattern="\d{16}"
                                         value="{{ old('nik') }}" class="lw-form-input">
                                     @error('nik')<p class="lw-form-error">{{ $message }}</p>@enderror
-                                </div>
-                                <div class="lw-form-field lw-form-field--span2">
-                                    <label for="incident_location" class="lw-form-label">Lokasi kejadian <span class="lw-form-label-required">*</span></label>
-                                    <input id="incident_location" name="incident_location" type="text" maxlength="200"
-                                        value="{{ old('incident_location') }}" class="lw-form-input" placeholder="Contoh: Jalan Merpati RT 05, dekat pos kamling">
-                                    @error('incident_location')<p class="lw-form-error">{{ $message }}</p>@enderror
                                 </div>
                                 <div class="lw-form-field lw-form-field--span2">
                                     <label for="photo" class="lw-form-label">Foto bukti (opsional)</label>
@@ -155,7 +158,6 @@
     const envWrap = document.getElementById('environment-fields');
     const envReq = document.getElementById('environment-requirements');
     const incidentType = document.getElementById('incident_type');
-    const incidentLocation = document.getElementById('incident_location');
     if (!select) return;
 
     function toggle() {
@@ -163,7 +165,6 @@
         if (envWrap) envWrap.classList.toggle('lw-is-hidden', !isEnv);
         if (envReq) envReq.classList.toggle('lw-is-hidden', !isEnv);
         if (incidentType) incidentType.required = isEnv;
-        if (incidentLocation) incidentLocation.required = isEnv;
     }
 
     select.addEventListener('change', toggle);
